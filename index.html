@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vijay Dharshan — AI & Robotics Engineering portfolio, projects, skills and learning journey.">
+<title>Vijay Dharshan | AI & Robotics Engineer</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--text:#edf6ff;--muted:#9bb0c7;--cyan:#39e6ff;--violet:#9a7cff;--line:rgba(115,205,255,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(75,72,180,.22),transparent 38%),radial-gradient(ellipse at 5% 30%,rgba(0,200,230,.12),transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
+a{color:var(--cyan);text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,17,31,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navinner{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:20px}.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem}.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--cyan)}
+.hero{padding:92px 0 78px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:40px;min-height:560px}.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.06;margin:14px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{max-width:650px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 19px;border:1px solid var(--cyan);border-radius:8px;font-weight:700}.btn.primary{background:linear-gradient(110deg,#20cde8,#8b79ff);color:#04101c;border:0}.orb{width:min(310px,75vw);aspect-ratio:1;border:1px solid rgba(57,230,255,.4);border-radius:50%;margin:auto;display:grid;place-items:center;position:relative;box-shadow:0 0 70px rgba(57,230,255,.12),inset 0 0 50px rgba(57,230,255,.08)}.orb:before,.orb:after{content:"";position:absolute;inset:15%;border:1px dashed rgba(154,124,255,.6);border-radius:50%;transform:rotate(55deg) scaleX(1.5)}.orb:after{transform:rotate(-55deg) scaleX(1.5)}.orbcore{font-size:5rem;color:var(--cyan);text-shadow:0 0 28px rgba(57,230,255,.8)}
+section{padding:65px 0}.sectionhead{margin-bottom:28px}.sectionhead small{color:var(--cyan);letter-spacing:.18em;text-transform:uppercase}.sectionhead h2{font-size:2rem;margin:5px 0}.sectionhead p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{background:linear-gradient(145deg,rgba(16,36,58,.95),rgba(9,23,39,.94));border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:0 12px 35px rgba(0,0,0,.15)}.card h3{margin:7px 0 8px}.card p{color:var(--muted);margin:0}.tag{display:inline-block;border:1px solid rgba(57,230,255,.3);color:var(--cyan);border-radius:30px;padding:4px 10px;font-size:.75rem;margin:4px 5px 0 0}.status{font-size:.75rem;color:#c6b7ff;letter-spacing:.08em;text-transform:uppercase}.skills{display:flex;flex-wrap:wrap;gap:10px}.skill{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:#d9eaff}.timeline{border-left:1px solid rgba(57,230,255,.4);padding-left:22px;margin-left:8px}.timeline .card{margin-bottom:16px;position:relative}.timeline .card:before{content:"";position:absolute;width:10px;height:10px;background:var(--cyan);border-radius:50%;left:-28px;top:28px;box-shadow:0 0 14px var(--cyan)}.contactbox{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}.contactbox p{color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.note{font-size:.82rem;color:var(--muted);margin-top:18px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0}.orb{width:210px;grid-row:1}.grid{grid-template-columns:1fr}.navinner{align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{gap:14px}.hero h1{font-size:2.8rem}section{padding:48px 0}}
+
+.project-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gallery-card{overflow:hidden;padding:0}
+.gallery-card img{display:block;width:100%;height:260px;object-fit:cover;background:#07111f}
+.gallery-card .gallery-copy{padding:20px 22px 22px}
+.gallery-card p{color:var(--muted);margin:0}
+.gallery-card .gallery-copy h3{margin:5px 0 8px}
+.gallery-card video{display:block;width:100%;max-height:340px;background:#000}
+@media(max-width:760px){.project-gallery{grid-template-columns:1fr}.gallery-card img{height:auto;max-height:420px;object-fit:contain}}
+
+
+/* Full-size project photo viewer */
+.gallery-card img{cursor:zoom-in;transition:transform .25s ease,filter .25s ease}
+.gallery-card img:hover{filter:brightness(1.08)}
+#imageLightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.92)}
+#imageLightbox.open{display:flex}
+#imageLightbox img{max-width: min(96vw,1400px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 15px 60px #000}
+#imageLightbox .close-viewer{position:absolute;top:18px;right:24px;border:1px solid #8beeff;background:#10243a;color:#fff;border-radius:50%;width:44px;height:44px;font-size:28px;cursor:pointer}
+#imageLightbox .viewer-hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#c5d7e8;font-size:13px}
+body.viewer-open{overflow:hidden}
+
+</style>
+</head>
+<body>
+<nav><div class="wrap navinner"><div class="brand">VD<span>_</span>PORTFOLIO</div><div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#project-gallery">Gallery</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
+<main>
+<header class="wrap hero">
+<div><div class="eyebrow">AI · Robotics · Intelligent Systems</div><h1>Vijay <em>Dharshan</em></h1><h2 style="font-size:clamp(1.1rem,2.5vw,1.55rem);font-weight:500;margin:0">Aspiring AI &amp; Robotics Engineer</h2><p>B.Tech Artificial Intelligence &amp; Data Science student interested in building intelligent systems that connect AI software with real-world robotics. Exploring Python, machine learning, embedded systems and robot control.</p><div class="actions"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn" href="#contact">Get in Touch</a></div></div>
+<div class="orb" aria-label="Abstract futuristic robotics graphic"><div class="orbcore">⌘</div></div>
+</header>
+<section id="about"><div class="wrap"><div class="sectionhead"><small>01 / About</small><h2>Building at the intersection of AI and robotics</h2></div><div class="card"><p>I am pursuing a B.Tech in Artificial Intelligence and Data Science, with a strong interest in AI-powered robotics, automation and intelligent machines. I enjoy learning by building practical projects with microcontrollers, sensors, motor drivers and Python-based technologies. I am looking for opportunities to learn from engineering teams, contribute to real projects and grow as an AI &amp; Robotics Engineer.</p></div></div></section>
+<section id="skills"><div class="wrap"><div class="sectionhead"><small>02 / Technical toolkit</small><h2>Skills &amp; technologies</h2><p>Current learning and hands-on areas.</p></div><div class="skills"><span class="skill">Python — Basics</span><span class="skill">Machine Learning — Fundamentals</span><span class="skill">Deep Learning — Fundamentals</span><span class="skill">Generative AI — Learning</span><span class="skill">Arduino</span><span class="skill">ESP32</span><span class="skill">Raspberry Pi</span><span class="skill">Robotics &amp; IoT</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">Embedded Systems</span><span class="skill">Motor Control</span></div></div></section>
+<section id="projects"><div class="wrap"><div class="sectionhead"><small>03 / Selected work</small><h2>Robotics projects</h2><p>Practical builds and prototyping work.</p></div><div class="grid">
+<article class="card"><div class="status">Embedded robotics · Prototype</div><h3>ESP32 Wi-Fi 2WD Robot</h3><p>A two-wheel robot concept controlled through a browser-based joystick. The planned build combines an ESP32 with an L298N motor driver, servo movement, MAX7219 LED matrix expressions and welcome audio.</p><div style="margin-top:15px"><span class="tag">ESP32</span><span class="tag">L298N</span><span class="tag">Web control</span><span class="tag">MAX7219</span><span class="tag">Servo</span></div></article>
+<article class="card"><div class="status">Mobility robotics · In progress</div><h3>Hoverboard Wheel Control Integration</h3><p>Exploring a dual-wheel control setup using hoverboard motor controller hardware, an Arduino Mega and a FlySky receiver. Work includes understanding receiver signal input, controller integration and firmware programming workflow.</p><div style="margin-top:15px"><span class="tag">Arduino Mega</span><span class="tag">FlySky</span><span class="tag">iBUS</span><span class="tag">Motor control</span><span class="tag">ST-Link</span></div></article>
+</div></div></section>
+
+<section id="project-gallery"><div class="wrap">
+<div class="sectionhead"><small>03A / Build gallery</small><h2>Robots I have built &amp; prototyped</h2><p>Original project photographs, kept as supplied.</p></div>
+<div class="project-gallery">
+<article class="card gallery-card"><img src="assets/two-wheel-rover-side.jpg" alt="Two-wheel mobile robot prototype, side view" loading="lazy"><div class="gallery-copy"><div class="status">Mobile robotics · Prototype</div><h3>Two-Wheel Mobile Robot</h3><p>A compact wheeled robot prototype with visible motor-drive electronics, breadboard wiring and battery power.</p><span class="tag">Mobile robot</span><span class="tag">Motor driver</span><span class="tag">Electronics</span></div></article>
+<article class="card gallery-card"><img src="assets/two-wheel-rover-top.jpg" alt="Two-wheel robot prototype, electronics and wiring view" loading="lazy"><div class="gallery-copy"><div class="status">Hardware detail</div><h3>Control Electronics &amp; Wiring</h3><p>Close-up view of the prototype's breadboard, motor-driver board and connected wiring.</p><span class="tag">Prototyping</span><span class="tag">Wiring</span></div></article>
+<article class="card gallery-card"><img src="assets/humanoid-cardboard-prototype.jpg" alt="Cardboard humanoid robot model prototype" loading="lazy"><div class="gallery-copy"><div class="status">Humanoid robotics · Model</div><h3>Humanoid Robot Model</h3><p>A humanoid robot body and limb-layout prototype, developed as a physical concept model.</p><span class="tag">Humanoid design</span><span class="tag">Mechanical layout</span></div></article>
+<article class="card gallery-card"><img src="assets/service-robot-showcase.jpg" alt="Developer presenting a white service robot at a showcase" loading="lazy"><div class="gallery-copy"><div class="status">Service robotics · Showcase</div><h3>Service Robot</h3><p>A wheeled service-robot build with a display-style head, front tray and remote-control demonstration.</p><span class="tag">Service robot</span><span class="tag">Robot control</span></div></article>
+<article class="card gallery-card"><img src="assets/service-robot-front.jpg" alt="White service robot, front view" loading="lazy"><div class="gallery-copy"><div class="status">Service robotics · Build view</div><h3>Service Robot – Front View</h3><p>Front view highlighting the robot's body structure, head, tray and wheeled base.</p><span class="tag">Robot structure</span><span class="tag">Prototype</span></div></article>
+<article class="card gallery-card"><img src="assets/red-black-robot.jpg" alt="Black and red compact robot prototype" loading="lazy"><div class="gallery-copy"><div class="status">Robot prototype</div><h3>Red &amp; Black Robot</h3><p>A compact mobile robot prototype with illuminated LED-style eyes and a custom outer body.</p><span class="tag">Robot prototype</span><span class="tag">LED display</span></div><video controls preload="metadata" playsinline><source src="assets/red-black-robot-demo.mp4" type="video/mp4">Your browser does not support video playback.</video></article>
+<article class="card gallery-card"><img src="assets/green-black-robot.jpg" alt="Green and black mobile robot prototype" loading="lazy"><div class="gallery-copy"><div class="status">Robot prototype</div><h3>Green &amp; Black Robot</h3><p>A separate mobile robot concept with illuminated front display and a custom body enclosure.</p><span class="tag">Mobile robot</span><span class="tag">Prototype design</span></div></article>
+</div>
+
+</div></section>
+
+<section id="education"><div class="wrap"><div class="sectionhead"><small>04 / Education &amp; learning</small><h2>Academic background</h2></div><div class="timeline">
+<div class="card"><div class="status">2023 — 2027 · Expected</div><h3>B.Tech — Artificial Intelligence &amp; Data Science</h3><p>Marthandam College of Engineering and Technology, Tamil Nadu.</p></div>
+<div class="card"><div class="status">Additional technical learning</div><h3>Robotics, IoT and AI/ML training</h3><p>Practical learning and training exposure through robotics, IoT, AI and machine-learning courses, including Shris(t)y Innovation and Pie Gen Innovation &amp; Robotic.</p></div>
+</div></div></section>
+<section><div class="wrap"><div class="sectionhead"><small>05 / Career focus</small><h2>What I’m working toward</h2></div><div class="grid"><div class="card"><h3>AI for intelligent machines</h3><p>Strengthening Python, machine learning and deep learning foundations for perception, decision-making and automation.</p></div><div class="card"><h3>Robotics engineering</h3><p>Building practical experience in embedded systems, sensors, actuators, robot control and eventually ROS-based development.</p></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="sectionhead"><small>06 / Contact</small><h2>Let's build something intelligent</h2></div><div class="card contactbox"><div><h3 style="margin:0">Vijay Dharshan</h3><p>Open to robotics / AI internships, project collaboration and learning opportunities.</p><p><a href="mailto:vijaydharshan03526@gmail.com">vijaydharshan03526@gmail.com</a><br><a href="tel:+919345022289">+91 93450 22289</a></p></div><a class="btn primary" href="mailto:vijaydharshan03526@gmail.com?subject=AI%20%26%20Robotics%20Opportunity">Email Me</a></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Vijay Dharshan · AI &amp; Robotics Engineering Portfolio</div></footer>
+
+<div id="imageLightbox" role="dialog" aria-modal="true" aria-label="Full-size project photograph" aria-hidden="true">
+  <button class="close-viewer" type="button" aria-label="Close full-size image">&times;</button>
+  <img src="" alt="Full-size robotics project photograph">
+  <div class="viewer-hint">Tap outside the image or press Esc to close</div>
+</div>
+<script>
+(() => {
+  const viewer = document.getElementById('imageLightbox');
+  const viewerImage = viewer.querySelector('img');
+  const closeButton = viewer.querySelector('.close-viewer');
+  const openViewer = (image) => {
+    viewerImage.src = image.currentSrc || image.src;
+    viewerImage.alt = image.alt || 'Full-size project photograph';
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('viewer-open');
+    closeButton.focus();
+  };
+  const closeViewer = () => {
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('viewer-open');
+    viewerImage.src = '';
+  };
+  document.querySelectorAll('.gallery-card img').forEach(image => {
+    image.addEventListener('click', () => openViewer(image));
+    image.setAttribute('tabindex', '0');
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', 'Open full-size image: ' + image.alt);
+    image.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openViewer(image); }
+    });
+  });
+  closeButton.addEventListener('click', closeViewer);
+  viewer.addEventListener('click', event => { if (event.target === viewer) closeViewer(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && viewer.classList.contains('open')) closeViewer(); });
+})();
+</script>
+</body></html>
